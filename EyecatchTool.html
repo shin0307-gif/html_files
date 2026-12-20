@@ -1,0 +1,81 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ブツトマ アイキャッチ調整</title><meta name="description" content="トップの記事カードを見ながら画像を調整。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171919;color:#eee;font:16px/1.55 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:clamp(20px,4vw,48px)}header{margin-bottom:28px}.brand{color:#dfb77e;font-size:14px;font-weight:700;letter-spacing:.11em}h1{font-size:clamp(28px,5vw,47px);line-height:1.13;margin:8px 0 12px}p{margin:0}.intro,.hint,small{color:#babdbc}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:22px}.box{background:#222525;border:1px solid #3a3e3d;border-radius:12px;padding:18px}h2{font-size:18px;margin:0 0 13px}label:not(.choose){display:block;margin:13px 0 4px;font-size:14px}button,input{font:inherit}input[type=text],input[type=date]{width:100%;min-height:42px;padding:6px 9px;color:#fff;background:#171919;border:1px solid #545b58;border-radius:6px;color-scheme:dark}input[type=range]{width:100%;accent-color:#dfb77e}button,.choose{padding:8px 12px;border-radius:6px;background:#303534;color:#f1f1ef;border:1px solid #555c59;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;min-height:42px}button:disabled{opacity:.55;cursor:not-allowed}button[aria-pressed=true],.primary{background:#edc488;color:#211b13;border-color:#edc488;font-weight:700}.actions,.switch{display:flex;gap:8px;flex-wrap:wrap}.pick{border:1px dashed #67706b;border-radius:8px;padding:12px;margin-bottom:10px}.pick.hot{background:#44402c}.pick small{display:block;margin-top:6px;overflow-wrap:anywhere}.file{position:absolute;width:1px;height:1px;opacity:0}.file:focus-visible+.choose, :focus-visible{outline:2px solid #edc488;outline-offset:2px}.preview{display:flex;flex-direction:column;align-items:center;gap:12px}.bar{align-self:stretch;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.bar h2{margin:0}.stage{width:min(100%,302px);margin:8px auto;background:#303030;box-shadow:0 9px 22px #08080880}.art{position:relative;border:1px solid #b3b3b3;overflow:hidden;aspect-ratio:302/333;touch-action:none;cursor:grab}.art:active{cursor:grabbing}.art canvas{display:block;width:100%;height:100%}.shade,.copy{position:absolute;inset:0;pointer-events:none}.shade{background:rgba(0,0,0,.38)}.copy{display:flex;flex-direction:column;justify-content:center;padding:13px;color:#fff;line-height:1.36;font-size:16px;font-weight:700;overflow-wrap:anywhere;text-shadow:0 1px 3px #202020}.stamp,.cat{text-align:center;font-size:12px}.stamp{margin-bottom:9px}.cat{margin-top:9px;font-weight:500}.social{height:60px;display:grid;place-items:center;color:white;font-size:13px;letter-spacing:.32em}.clean .shade,.clean .copy,.clean .social{display:none}.hint{font-size:14px}.footer{border-top:1px solid #3a3e3d;padding-top:12px;margin-top:14px}.empty{position:absolute;top:24%;left:0;right:0;text-align:center;color:#f5dbaf;pointer-events:none}.loaded .empty{display:none}@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{grid-row:1}.stage{width:min(100%,264px)}}
+</style>
+<main><header><div class="brand">ブツトマ / ブログ制作ツール</div><h1>アイキャッチ調整</h1><p class="intro">トップの記事カードで、被写体と白い記事タイトルがどう見えるか確認してから保存。</p></header>
+<div class="layout"><section class="box"><h2>画像と構図</h2><div class="pick" id="drop"><input class="file" type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><label class="choose" for="file">画像を選ぶ</label><small id="filename">JPEG・PNG・WebPなど。ここにドラッグしてもOK。</small></div>
+<div class="switch"><button id="cover" aria-pressed="true">枠いっぱい</button><button id="fit" aria-pressed="false">写真全体＋暗い余白</button></div>
+<label for="zoom">拡大 <span id="zoomValue">100%</span></label><input id="zoom" type="range" min="100" max="280" value="100">
+<label for="px">横位置</label><input id="px" aria-label="横位置" type="range" min="-100" max="100" value="0">
+<label for="py">縦位置</label><input id="py" aria-label="縦位置" type="range" min="-100" max="100" value="0">
+<div class="actions"><button id="reset">中央に戻す</button></div>
+<h2 class="footer">表示確認用の文字</h2><label for="title">記事タイトル</label><input id="title" type="text" value="2026年、買ってよかったもの10選｜デスク周りと家コーヒー" maxlength="120">
+<label for="date">日付</label><input id="date" type="date" value="2026-12-20">
+<label for="cat">カテゴリ</label><input id="cat" type="text" value="家電" maxlength="40">
+</section><section class="box preview"><div class="bar"><h2>トップ表示プレビュー</h2><button id="toggle" aria-pressed="false">画像だけ表示</button></div>
+<p class="hint">添付のPC画面のカード比率（約302×333）を再現。</p>
+<div id="stage" class="stage"><div id="art" class="art"><canvas id="canvas" width="720" height="794"></canvas><div class="shade"></div><div class="copy"><span class="stamp" id="vdate"></span><span id="vtitle"></span><span class="cat" id="vcat"></span></div><div class="empty">画像を選ぶか、ここにドロップ</div></div><div class="social" aria-hidden="true">f　𝕏　℘　B!　▣</div></div>
+<p class="hint">写真をドラッグして構図を調整。文字は確認用で、保存画像には入りません。</p>
+<div class="actions"><button class="primary" id="save" disabled>JPEGを保存（720 × 794）</button></div>
+<p class="hint" id="status" role="status">画像はこのブラウザ内だけで処理します。</p>
+</section></div></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=$("canvas"),ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+let photo=null,mode="cover",base="eyecatch",request=0,drag=null;
+function placement(w,h,canvasW,canvasH,mode,zoom,x,y){
+ const ratio=(mode==="cover"?Math.max:Math.min)(canvasW/w,canvasH/h)*zoom;
+ const dw=w*ratio,dh=h*ratio,mx=Math.abs(dw-canvasW)/2,my=Math.abs(dh-canvasH)/2;
+ return {dw,dh,mx,my,dx:(canvasW-dw)/2+x*mx,dy:(canvasH-dh)/2+y*my};
+}
+function geometry(){return placement(photo.naturalWidth,photo.naturalHeight,W,H,mode,+$("zoom").value/100,+$("px").value/100,+$("py").value/100)}
+function render(){
+ ctx.fillStyle="#232423";ctx.fillRect(0,0,W,H);
+ if(photo){const {dw,dh,dx,dy}=geometry();ctx.imageSmoothingQuality="high";ctx.drawImage(photo,dx,dy,dw,dh)}
+ $("zoomValue").textContent=$("zoom").value+"%";
+ $("stage").classList.toggle("loaded",Boolean(photo));
+ $("save").disabled=!photo;
+ for(const pair of [["title","vtitle"],["date","vdate"],["cat","vcat"]]){
+  $(pair[1]).textContent=pair[0]==="date"?$(pair[0]).value.replaceAll("-","/"):$(pair[0]).value;
+  $(pair[1]).hidden=!$(pair[1]).textContent;
+ }
+}
+function setMode(v){mode=v;$("cover").setAttribute("aria-pressed",v==="cover");$("fit").setAttribute("aria-pressed",v==="fit");render()}
+function center(){for(const [id,v] of [["zoom",100],["px",0],["py",0]])$(id).value=v;render()}
+function openFile(f){
+ if(!f)return;
+ const n=++request;
+ if(f.size>35*1024*1024){$("status").textContent="35MB以下の画像を選んでください。";return}
+ const url=URL.createObjectURL(f),candidate=new Image();
+ candidate.onload=()=>{URL.revokeObjectURL(url);if(n!==request)return;
+  photo=candidate;base=f.name.replace(/\.[^.]*$/,"")||"eyecatch";
+  $("filename").textContent=f.name;
+  $("status").textContent="元画像 "+candidate.naturalWidth+" × "+candidate.naturalHeight+" px";
+  center();
+ };
+ candidate.onerror=()=>{URL.revokeObjectURL(url);if(n===request)$("status").textContent="この画像を開けません。JPEG・PNG・WebPなどで試してください。"};
+ candidate.src=url;
+}
+$("file").onchange=e=>{openFile(e.target.files[0]);e.target.value=""};
+for(const zone of [$("drop"),$("art")]){
+ zone.ondragover=e=>{e.preventDefault();zone.classList.add("hot")};
+ zone.ondragleave=()=>zone.classList.remove("hot");
+ zone.ondrop=e=>{e.preventDefault();zone.classList.remove("hot");openFile(e.dataTransfer.files[0])};
+}
+for(const id of ["zoom","px","py","title","date","cat"])$(id).oninput=render;
+$("cover").onclick=()=>setMode("cover");$("fit").onclick=()=>setMode("fit");$("reset").onclick=center;
+$("toggle").onclick=()=>{const clean=$("stage").classList.toggle("clean");$("toggle").setAttribute("aria-pressed",clean);$("toggle").textContent=clean?"カード表示に戻す":"画像だけ表示"};
+const art=$("art");
+art.onpointerdown=e=>{if(!photo||e.button!==0||drag)return;const g=geometry(),b=canvas.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,px:+$("px").value,py:+$("py").value,kx:g.mx>1e-6?W/b.width/g.mx*100:0,ky:g.my>1e-6?H/b.height/g.my*100:0};art.setPointerCapture(e.pointerId)};
+art.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;if(Number.isFinite(drag.kx))$("px").value=drag.px+(e.clientX-drag.x)*drag.kx;if(Number.isFinite(drag.ky))$("py").value=drag.py+(e.clientY-drag.y)*drag.ky;render()};
+art.onpointerup=art.onpointercancel=art.onlostpointercapture=()=>drag=null;
+$("save").onclick=()=>{if(!photo)return;canvas.toBlob(blob=>{
+ if(!blob){$("status").textContent="JPEGを作成できませんでした。";return}
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=base+"-eyecatch-720x794.jpg";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ },"image/jpeg",0.9)};
+render();
+</script></html>
